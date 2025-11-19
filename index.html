@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gracey Learn Hub</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="logo-block">
+      <div class="logo">GL</div>
+      <h2>Gracey Learn Hub</h2>
+    </div>
+      <button id="sidebar-close" class="sidebar-close" aria-label="Close navigation">✕</button>
+    <a href="#" class="nav-link" onclick="showPage('dashboard'); setActive(this)">Dashboard</a>
+    <a href="#" class="nav-link" onclick="showPage('courses'); setActive(this)">Explore Courses</a>
+    <div class="nav-item-with-sub">
+      <button class="nav-link nav-toggle" id="past-toggle" aria-expanded="false" onclick="togglePastSubmenu(this)">Past Questions ▾</button>
+      <div class="nav-submenu" id="past-submenu">
+        <a href="#" class="nav-link sub-link" onclick="showPage('past'); showPast('marketing'); setActive(this)">Marketing</a>
+        <a href="#" class="nav-link sub-link" onclick="showPage('past'); showPast('generic'); setActive(this)">Generic</a>
+      </div>
+    </div>
+    <a href="#" class="nav-link" onclick="showPage('faq'); setActive(this)">FAQ</a>
+    <a href="#" class="nav-link" onclick="showPage('community'); setActive(this)">Community</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <header class="topbar">
+      <button id="mobile-menu-toggle" class="mobile-menu" aria-label="Open navigation">☰</button>
+      <div class="welcome">
+        <h1>Welcome to Gracey Learn Hub</h1>
+        <p class="subtitle">Student portal — learn, share and grow</p>
+      </div>
+      <div class="profile">
+        <div class="profile-pic">G</div>
+      </div>
+    </header>
+
+    <div id="mobile-overlay" class="overlay" aria-hidden="true"></div>
+
+      <!-- Dashboard hero with CTA (visible on dashboard only) -->
+      <div class="hero-cta" id="hero-cta" role="region" aria-label="Hero">
+        <div class="hero-text">
+          <h2>Start learning today</h2>
+          <p>Explore curated courses, past questions and the community.</p>
+        </div>
+        <div class="hero-actions">
+          <button onclick="showPage('courses'); setActive(document.querySelector('.nav-link[href="#"]'))" class="btn-primary">Explore Courses</button>
+        </div>
+      </div>
+
+    <div id="dashboard" class="page">
+      <h1>Dashboard</h1>
+      <p>Welcome to your student portal.</p>
+      <!-- Banner carousel -->
+      <div class="banner-carousel" id="banner-carousel" role="region" aria-label="Gracey Learn Hub banners">
+        <div class="slides">
+          <div class="slide" data-title="Welcome to Gracey" data-sub="Learn, share and grow">
+            <img src="./grace1.jpg" alt="Gracey banner 1" loading="lazy" />
+            <div class="caption">
+              <h3>Welcome to Gracey</h3>
+              <p>Learn, share and grow</p>
+            </div>
+          </div>
+          <div class="slide" data-title="Join our community" data-sub="Connect with peers and mentors">
+            <img src="./grace1.jpg" alt="Gracey banner 2" loading="lazy" />
+            <div class="caption">
+              <h3>Join our community</h3>
+              <p>Connect with peers and mentors</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-prev" aria-label="Previous slide">‹</button>
+        <button class="carousel-next" aria-label="Next slide">›</button>
+        <div class="carousel-dots" id="carousel-dots" role="tablist" aria-label="Banner navigation"></div>
+      </div>
+
+      <!-- Welcome message panel -->
+      <div class="welcome-panel card">
+        <h2>Welcome to Grace Learn Hub</h2>
+        <p>Grace Learn Hub is your go-to platform for sharing and accessing past questions, designed especially for marketing students. Whether you’re preparing for exams, revising courses, or helping others by uploading past questions, you’re in the right place.</p>
+        <p>Join our community, explore the resources, and take your learning to the next level. Let’s grow, learn, and succeed together!</p>
+      </div>
+      <div class="stat-cards">
+        <div class="stat-card" onclick="showPage('courses')" role="button" tabindex="0" onkeypress="if(event.key==='Enter') showPage('courses')">
+          <div class="stat-left">
+            <div class="stat-icon">🔍</div>
+            <div>
+            <div style="margin-top:18px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+              <div class="link-card" style="flex:1; min-width:200px; cursor:pointer" onclick="showPast('marketing')">Marketing Past Questions</div>
+              <div class="link-card" style="flex:1; min-width:200px; cursor:pointer" onclick="showPast('generic')">Generic Past Questions</div>
+              <div style="flex-basis:100%; height:0"></div>
+              <div style="width:100%; margin-top:8px;">
+                <input id="past-search" type="search" placeholder="Search past questions by filename..." style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(11,66,110,0.08); box-sizing:border-box" aria-label="Search past questions" />
+              </div>
+            </div>
+
+        <div class="stat-card" onclick="showPage('past')" role="button" tabindex="0" onkeypress="if(event.key==='Enter') showPage('past')">
+          <div class="stat-left">
+            <div class="stat-icon">📁</div>
+            <div>
+              <div class="stat-label">Past Questions</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card" onclick="showPage('faq')" role="button" tabindex="0" onkeypress="if(event.key==='Enter') showPage('faq')">
+          <div class="stat-left">
+            <div class="stat-icon">❓</div>
+            <div>
+              <div class="stat-label">FAQ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="courses" class="page" style="display:none;">
+      <h1>Explore Courses</h1>
+      <div class="card">Course list will appear here.</div>
+    </div>
+
+    <div id="past" class="page" style="display:none;">
+      <h1>Past Questions</h1>
+
+      <!-- Upload form (client-side demo) -->
+      <div class="upload-area card">
+        <h3>Upload Past Question (PDF)</h3>
+        <div class="upload-row">
+          <label for="upload-category">Category</label>
+          <select id="upload-category">
+            <option value="marketing">Marketing</option>
+            <option value="generic">Generic</option>
+          </select>
+
+          <input type="file" id="upload-file" accept="application/pdf" />
+          <button onclick="uploadFile()">Upload PDF</button>
+        </div>
+        <p class="hint">Files uploaded here are kept only for this browser session (demo). For persistent uploads you need a server or use IndexedDB.</p>
+      </div>
+
+      <div class="grid">
+        <div class="link-card" onclick="showPast('marketing')">Marketing Past Questions</div>
+        <div class="link-card" onclick="showPast('generic')">Generic Past Questions</div>
+      </div>
+
+      <div id="marketing" class="card" style="display:none; margin-top:30px;">
+        <h2>Marketing Past Questions</h2>
+        <div id="marketing-list" class="file-list">
+          <p class="empty">No marketing past questions uploaded yet.</p>
+        </div>
+      </div>
+
+      <div id="generic" class="card" style="display:none; margin-top:30px;">
+        <h2>Generic Past Questions</h2>
+        <div id="generic-list" class="file-list">
+          <p class="empty">No generic past questions uploaded yet.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div id="faq" class="page" style="display:none;">
+      <h1>FAQ</h1>
+      <div class="card faq-card">
+        <p class="faq-intro">Grace Learn Hub – Frequently Asked Questions. Click a question to expand the answer.</p>
+
+        <div class="faq">
+          <details>
+            <summary>1. What is Grace Learn Hub?</summary>
+            <div class="answer">Grace Learn Hub is an online platform designed for marketing students to share and access past questions, making exam preparation easier and more organized.</div>
+          </details>
+
+          <details>
+            <summary>2. Who can use Grace Learn Hub?</summary>
+            <div class="answer">The platform is open to all marketing students looking to upload or access past questions to enhance their learning and exam readiness.</div>
+          </details>
+
+          <details>
+            <summary>3. How do I create an account?</summary>
+            <div class="answer">Click on the Sign Up button on the homepage, fill in your details, and verify your email to get started.</div>
+          </details>
+
+          <details>
+            <summary>4. How can I upload past questions?</summary>
+            <div class="answer">After logging in, go to the Upload section, select your file (PDF, DOC, or image), add the course or topic name, and click Submit.</div>
+          </details>
+
+          <details>
+            <summary>5. Is there a limit to how many past questions I can upload?</summary>
+            <div class="answer">No, you can upload as many past questions as you like, but please ensure they are relevant and organized by course or topic.</div>
+          </details>
+
+          <details>
+            <summary>6. How can I access past questions uploaded by other students?</summary>
+            <div class="answer">Navigate to the Library or Courses section, select your course, and browse or download past questions for free.</div>
+          </details>
+
+          <details>
+            <summary>7. Is it free to use Grace Learn Hub?</summary>
+            <div class="answer">Yes! Accessing and uploading past questions on Grace Learn Hub is completely free for all registered students.</div>
+          </details>
+
+          <details>
+            <summary>8. Can I request specific past questions?</summary>
+            <div class="answer">Yes! Use the Request feature to ask for past questions on a particular topic or course, and fellow students can upload them.</div>
+          </details>
+
+          <details>
+            <summary>9. How do I report inappropriate content?</summary>
+            <div class="answer">If you find a file that is irrelevant, offensive, or inaccurate, click Report on the file, and our team will review it promptly.</div>
+          </details>
+
+          <details>
+            <summary>10. Who can I contact for support?</summary>
+            <div class="answer">For any technical issues or inquiries, email us at <a href="mailto:support@gracelearnhub.com">support@gracelearnhub.com</a> or use the Contact Us form on the portal.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <div id="community" class="page" style="display:none;">
+      <h1>Community</h1>
+      <div class="card">Community feed will go here.</div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-columns">
+          <div class="footer-brand">
+            <div class="logo">GL</div>
+          </div>
+
+          <div class="footer-links">
+            <div class="footer-subscribe" aria-label="Subscribe to newsletter">
+              <label for="footer-email" class="sr-only">Email address</label>
+              <input id="footer-email" type="email" placeholder="Enter your email" aria-label="Email address" />
+              <button id="footer-subscribe-btn" class="btn-subscribe">Subscribe</button>
+            </div>
+          </div>
+
+          <div class="footer-contact">
+            <h4>Contact</h4>
+            <p><a href="mailto:support@gracelearnhub.com">support@gracelearnhub.com</a></p>
+            <div class="social" aria-label="Social links">
+              <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="social-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5 3.66 9.13 8.44 9.93v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.88h2.74l-.44 2.9h-2.3V22c4.78-.8 8.42-4.93 8.42-9.93z"/></svg>
+              </a>
+              <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter" class="social-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22 5.92c-.63.28-1.3.47-2 .56.72-.43 1.27-1.1 1.53-1.9-.67.4-1.4.7-2.18.86A3.48 3.48 0 0 0 12.5 8.6c0 .27.03.53.09.78C8.2 9.19 5 7.1 2.9 4.06c-.3.53-.48 1.14-.48 1.79 0 1.24.63 2.34 1.6 2.98-.58-.02-1.12-.18-1.6-.44v.04c0 1.72 1.2 3.15 2.8 3.48-.29.08-.6.12-.92.12-.22 0-.44-.02-.65-.06.45 1.4 1.74 2.43 3.28 2.46A7 7 0 0 1 2 19.54 9.86 9.86 0 0 0 7.29 21c8.76 0 13.56-7.36 13.56-13.75v-.63c.93-.66 1.73-1.48 2.36-2.4-.85.38-1.77.64-2.73.76z"/></svg>
+              </a>
+              <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="social-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.9 6 2.5 6S0 4.88 0 3.5 1.08 1 2.5 1 4.98 2.12 4.98 3.5zM.5 8h4V24h-4V8zM8.5 8h3.8v2.2h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V24h-4V15.2c0-2.1 0-4.8-2.9-4.8-2.9 0-3.3 2.2-3.3 4.6V24h-4V8z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">© 2025 Gracey Learn Hub • All rights reserved</div>
+      </div>
+    </footer>
+  </div>
+
+<!-- App scripts: keep script.js for now; consider switching to modules in future -->
+<script src="script.js" defer></script>
+<script>
+  // basic pageview tracking (replace with real analytics later)
+  try{ if(window.location) console.info('pageview', window.location.pathname); }catch(_){ }
+</script>
+<!-- Floating chat widget (bottom right) -->
+<div class="chat-toggle" id="chat-toggle" aria-label="Open chat" title="Chat with Gracey">💬</div>
+<div class="chat-panel" id="chat-panel" role="dialog" aria-label="Chat with Gracey">
+  <div class="chat-header">
+    <div>Gracey Bot</div>
+    <button aria-label="Close chat" id="chat-close" style="background:none;border:none;color:white;cursor:pointer">✕</button>
+  </div>
+  <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+  <div class="chat-input">
+    <input id="chat-input" placeholder="Type your question..." aria-label="Type message" />
+    <button id="chat-send">Send</button>
+  </div>
+</div>
+</body>
+</html>

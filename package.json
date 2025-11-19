@@ -1,0 +1,13 @@
+{
+  "name": "gracey-learn-hub",
+  "version": "0.1.0",
+  "description": "Prototype student portal (static)",
+  "scripts": {
+    "lint": "eslint . --ext .js,.html",
+    "format": "prettier --write \"**/*.{js,css,html,md}\""
+  },
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^2.0.0"
+  }
+}
